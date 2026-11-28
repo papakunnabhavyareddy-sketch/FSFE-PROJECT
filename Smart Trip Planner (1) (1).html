@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Trip Planner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#1c1840;--muted:#625e80;--line:#e3dff0;--a:#4b3fd1;--a2:#2ec4a6;--sun:#ffb547;--hero:#1c1840;--warn:#c2392b;--ok:#17805f;--soft:#efecfb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110f26;--card:#1b1838;--ink:#eeecfb;--muted:#a9a5cc;--line:#2d2957;--a:#8f86ff;--hero:#0b0a1d;--soft:#252148;--warn:#ff8f80;--ok:#5fe0b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#110f26;--card:#1b1838;--ink:#eeecfb;--muted:#a9a5cc;--line:#2d2957;--a:#8f86ff;--hero:#0b0a1d;--soft:#252148;--warn:#ff8f80;--ok:#5fe0b5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,Figtree,sans-serif;margin:0;line-height:1.15}
+.top{background:var(--hero);color:#fff}
+.bar{max-width:1120px;margin:0 auto;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font:800 1.15rem Sora,sans-serif}.logo i{font-style:normal;color:var(--sun)}
+.bar nav{display:flex;gap:20px}.bar a{color:#cfcaf5;text-decoration:none;font-size:.92rem}.bar a:hover{color:#fff}
+.hero{max-width:1120px;margin:0 auto;padding:26px 18px 90px;display:grid;grid-template-columns:1fr 400px;gap:34px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 b{color:var(--a2)}
+.hero p{color:#cfcaf5;max-width:46ch;margin:14px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{border:1px solid #4a4580;border-radius:99px;padding:6px 13px;font-size:.88rem;color:#e4e0ff}
+.qp p{color:#cfcaf5;margin:28px 0 10px;font-size:.92rem;max-width:none}
+.qp .pills{margin-top:0}
+.qb{background:#2d2957;color:#fff;border:1px solid #4a4580;border-radius:99px;padding:8px 16px;font-weight:500}
+.qb:hover{background:var(--a)}
+form{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:12px;box-shadow:0 20px 50px #0006}
+label{font-weight:700;font-size:.85rem;display:grid;gap:5px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 11px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;font-size:.85rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:block;font-weight:500}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:99px;cursor:pointer;background:var(--bg);font-size:.88rem}
+.chips input:checked+span{background:var(--a);color:#fff;border-color:var(--a)}
+.chips input:focus-visible+span{outline:3px solid var(--sun)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 15px;cursor:pointer;background:var(--a);color:#fff}
+button.g{background:var(--soft);color:var(--ink)}
+.main{max-width:1120px;margin:-60px auto 0;padding:0 18px 50px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat small{color:var(--muted);display:block;font-size:.8rem}.stat b{font:700 1.3rem Sora,sans-serif;display:block;margin-top:4px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.card h2{font-size:1.25rem;margin-bottom:6px}.muted{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.tl{position:relative;padding-left:24px;margin-top:14px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;border-left:3px dotted var(--a)}
+.day{position:relative;margin-bottom:18px}
+.day:before{content:"";position:absolute;left:-24px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--sun);border:3px solid var(--card)}
+.day h3{font-size:1.05rem;margin-bottom:6px}
+.stop{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.stop b{color:var(--a);font-size:.88rem}.stop small{display:block;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:4px 0 2px}.meter i{display:block;height:100%;background:var(--a2)}
+.meter.over i{background:var(--warn)}
+.st{font-weight:700;margin:10px 0 0}.ok{color:var(--ok)}.over{color:var(--warn)}
+.ex{display:grid;grid-template-columns:1fr 90px;gap:8px;margin:10px 0}
+.ex button{grid-column:1/-1}
+ul.l{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}ul.l li{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+ul.l button{padding:0 8px;background:none;color:var(--muted);font-size:1rem}
+.wx{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wx div{background:var(--soft);border-radius:10px;padding:10px}.wx small{display:block;color:var(--muted)}.wx b{font:700 1.2rem Sora,sans-serif}
+svg text{font:600 11px Figtree,sans-serif;fill:var(--ink)}
+.empty{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 18px 40px}
+@media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.bar nav{display:none}}
+@media(max-width:480px){.stop{grid-template-columns:1fr;gap:0}.r2{grid-template-columns:1fr}}
+@media print{.top,form,.tools,.ex button{display:none}.main{margin-top:0}}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="bar"><div class="logo">✈ Smart <i>Trip</i> Planner</div><nav><a href="#plan">Itinerary</a><a href="#budget">Budget</a><a href="#weather">Weather</a></nav></div>
+<div class="hero">
+<div>
+<h1>Plan the trip. <b>Own the budget.</b></h1>
+<p>Choose a place, your dates and what you enjoy. You get a day-by-day route, a weather guide, and a budget tracker where you log what you actually spend.</p>
+<div class="pills"><span>Day-wise route</span><span>Budget tracker</span><span>Climate guide</span><span>Saved on this device</span></div>
+<div class="qp"><p>Not sure where to go? Tap a popular destination.</p><div class="pills" id="qp"></div></div>
+</div>
+<form id="f">
+<label>Destination<input id="dest" list="dl" placeholder="Goa, Jaipur, Manali, Kerala, Hyderabad…" required autocomplete="off"><datalist id="dl"><option value="Goa"><option value="Jaipur"><option value="Manali"><option value="Kerala"><option value="Hyderabad"></datalist></label>
+<div class="r2"><label>Start date<input id="s" type="date" required></label><label>End date<input id="e" type="date" required></label></div>
+<div class="r2"><label>Total budget (₹)<input id="b" type="number" min="1" placeholder="e.g. 30000" required></label><label>Travellers<input id="p" type="number" min="1" max="12" value="2" required></label></div>
+<fieldset><legend>Interests</legend><div class="chips" id="chips"></div></fieldset>
+<button type="submit">Generate my trip</button>
+</form>
+</div>
+</div>
+<div class="main">
+<div class="stats">
+<div class="stat"><small>Destination</small><b id="sD">—</b></div>
+<div class="stat"><small>Duration</small><b id="sN">—</b></div>
+<div class="stat"><small>Your budget</small><b id="sB">—</b></div>
+<div class="stat"><small>Suggested budget</small><b id="sS">—</b></div>
+</div>
+<div class="cols">
+<div>
+<div class="card" id="plan"><h2>Day-wise itinerary</h2><p class="muted" id="note">Fill in the form above and select “Generate my trip”.</p><div class="tl" id="days" hidden></div>
+<div class="tools"><button class="g" id="sv" type="button">Save trip</button><button class="g" id="pr" type="button">Print / PDF</button><button class="g" id="sh" type="button">Copy summary</button></div><p class="muted" id="msg" style="margin-top:8px"></p></div>
+</div>
+<div>
+<div class="card" id="budget"><h2>Budget tracker</h2><p class="muted">Planned split of your budget. Add real expenses to see what’s left.</p><div id="alloc"><p class="empty">Generate a trip to start tracking.</p></div>
+<div class="ex"><select id="xc"><option>Stay</option><option>Food</option><option>Travel</option><option>Activities</option></select><input id="xa" type="number" min="1" placeholder="₹ amount"><button id="xb" type="button">Add expense</button></div>
+<ul class="l" id="xl"></ul><p class="st" id="xs"></p></div>
+<div class="card" id="weather"><h2>Weather guide</h2><p class="muted" id="wn">Typical climate for your travel month.</p><div class="wx" id="wx"></div></div>
+<div class="card"><h2>Route map</h2><div id="map"><p class="empty">Your stops will be drawn here.</p></div></div>
+</div>
+</div>
+</div>
+<footer>Climate and costs are typical estimates for planning, not live data. Check forecasts, prices and opening hours before you travel.</footer>
+<script>
+var $=function(i){return document.getElementById(i)};
+var IN={culture:"Culture",food:"Local food",nature:"Nature",shopping:"Shopping",adventure:"Adventure",history:"History"};
+var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var D={
+goa:{n:"Goa",c:3200,hi:[32,33,34,34,34,31,29,29,30,32,33,33],lo:[21,22,24,26,27,25,25,25,25,25,24,22],rain:[5,6,7,8,9,10],
+s:{culture:["Fontainhas Latin Quarter walk","Mapusa Friday market","Kathak and folk show at Panjim"],food:["Seafood thali at a Panjim shack","Cooking class for xacuti","Bebinca tasting in Old Goa"],nature:["Dudhsagar Falls day trip","Salim Ali Bird Sanctuary","Sunrise at Chapora Fort"],shopping:["Anjuna flea market","Panjim’s 18th June Road","Cashew and spice stalls in Mapusa"],adventure:["Parasailing at Calangute","Scuba at Grande Island","Kayaking in the Mandovi"],history:["Basilica of Bom Jesus and Se Cathedral","Fort Aguada","Reis Magos Fort"]}},
+jaipur:{n:"Jaipur",c:3000,hi:[23,26,32,38,41,39,34,32,34,34,29,24],lo:[8,11,17,23,27,28,26,25,24,19,13,9],rain:[6,7,8],
+s:{culture:["Block-printing workshop","Kathputli puppet show","Albert Hall Museum"],food:["Lassi and kachori at Rawat","Dal baati churma dinner","Masala chai crawl in the old city"],nature:["Jal Mahal lakeside stroll","Nahargarh sunset","Galtaji temple and hills"],shopping:["Johari Bazaar jewellery","Bapu Bazaar textiles","Tripolia Bazaar for lac bangles"],adventure:["Hot air balloon over Amer","Jeep safari at Jhalana","Zipline at Amer Fort"],history:["Amber Fort","City Palace and Jantar Mantar","Hawa Mahal"]}},
+manali:{n:"Manali",c:3400,hi:[10,12,17,22,25,26,23,22,23,21,16,12],lo:[-2,0,4,8,11,14,15,15,11,6,2,-1],rain:[6,7],
+s:{culture:["Naggar village and art gallery","Tibetan monastery visit","Old Manali lanes"],food:["Trout and siddu in Old Manali","Café hopping on Mall Road","Himachali dham lunch"],nature:["Solang Valley","Jogini Waterfall trek","Beas riverside picnic"],shopping:["Mall Road woollens","Tibetan market","Kullu shawls at Naggar"],adventure:["Paragliding at Solang","Rohtang Pass snow day","River rafting at Kullu"],history:["Hadimba Temple","Naggar Castle","Manu Temple"]}},
+kerala:{n:"Kerala",c:3600,hi:[32,33,33,33,32,29,28,29,30,31,31,32],lo:[23,24,25,26,26,24,24,24,24,24,24,23],rain:[5,6,7,9,10],
+s:{culture:["Kathakali show in Kochi","Kalaripayattu demonstration","Theyyam or temple festival"],food:["Sadya on a banana leaf","Toddy-shop fish curry","Spice plantation lunch"],nature:["Munnar tea gardens","Periyar boat ride","Alleppey houseboat cruise"],shopping:["Mattancherry spice market","Kasavu saris in Kochi","Coir and handicrafts"],adventure:["Trek in Munnar hills","Kayaking in Ashtamudi","Bamboo rafting"],history:["Fort Kochi and Chinese fishing nets","Dutch Palace Mattancherry","Padmanabhaswamy Temple"]}},
+hyderabad:{n:"Hyderabad",c:2800,hi:[29,32,35,38,39,34,30,29,30,30,29,28],lo:[15,18,21,25,27,24,22,22,22,21,18,15],rain:[5,6,7,8,9],
+s:{culture:["Chowmahalla Palace","Salar Jung Museum","Shilparamam crafts village"],food:["Hyderabadi biryani at a classic spot","Irani chai and Osmania biscuits","Haleem and kebabs in the old city"],nature:["KBR Park morning walk","Hussain Sagar lakeside","Ananthagiri Hills day trip"],shopping:["Laad Bazaar bangles","Pearls at Charminar","Pochampally ikat shops"],adventure:["Ramoji Film City","Rock climbing at Shamirpet","Go-karting"],history:["Charminar","Golconda Fort and sound show","Qutb Shahi Tombs"]}}};
+var G={culture:["Local museum","Traditional performance","Old town walk"],food:["Signature local dish","Street-food crawl","Market lunch"],nature:["Nearest park or lake","Sunrise or sunset viewpoint","Scenic day trip"],shopping:["Main local market","Handicraft shops","Souvenir street"],adventure:["Guided trek or cycling","Water or hill sport","Local outdoor activity"],history:["Main fort or monument","Heritage walk","Historic temple or palace"]};
+var SL=["Morning","Afternoon","Evening"],ALLOC=[["Stay",.4],["Food",.25],["Travel",.2],["Activities",.15]],T=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+Object.keys(IN).forEach(function(k,i){var l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+k+'"'+(i<2?" checked":"")+'><span>'+IN[k]+'</span>';$("chips").appendChild(l)});
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var t0=new Date();t0.setDate(t0.getDate()+14);var t1=new Date(t0);t1.setDate(t1.getDate()+3);
+$("s").value=iso(t0);$("e").value=iso(t1);$("s").min=iso(new Date());
+["Goa","Jaipur","Manali","Kerala","Hyderabad"].forEach(function(n){var b=document.createElement("button");b.type="button";b.className="qb";b.textContent=n;b.onclick=function(){$("dest").value=n;$("dest").focus()};$("qp").appendChild(b)});
+function build(e){
+e.preventDefault();
+var raw=$("dest").value.trim(),d=D[raw.toLowerCase()],s=new Date($("s").value+"T00:00:00"),en=new Date($("e").value+"T00:00:00");
+var bud=+$("b").value,pp=+$("p").value;
+if(!raw||isNaN(s)||isNaN(en)||en<s||bud<=0){msg("Check your details. The end date must be on or after the start date.");return}
+var days=Math.min(14,Math.round((en-s)/864e5)+1);
+var ints=[].map.call(document.querySelectorAll("#chips input:checked"),function(i){return i.value});
+if(!ints.length)ints=["culture","food"];
+var src=d?d.s:G,used={},cur=0,plan=[];
+ints.forEach(function(k){used[k]=0});
+var nf=ints.filter(function(k){return k!="food"&&k!="shopping"}),ev=ints.filter(function(k){return k=="food"||k=="shopping"});
+function pick(k){var p=src[k],t=p[used[k]%p.length];used[k]++;return {k:k,t:t}}
+for(var i=0;i<days;i++){
+var a=nf.length?nf[(i*2)%nf.length]:ints[i%ints.length],b=ints[(i+1)%ints.length],c=ev.length?ev[i%ev.length]:ints[(i+2)%ints.length];
+plan.push([pick(a),pick(b),pick(c)]);
+}
+T={dest:d?d.n:raw,known:!!d,s:$("s").value,e:$("e").value,bud:bud,pp:pp,days:days,ints:ints,plan:plan,exp:[]};
+render();msg("");
+document.getElementById("plan").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function msg(t){$("msg").textContent=t}
+function render(){
+var d=D[T.dest.toLowerCase()],s=new Date(T.s+"T00:00:00");
+$("sD").textContent=T.dest;$("sN").textContent=T.days+" day"+(T.days>1?"s":"");$("sB").textContent=inr(T.bud);
+var sug=(d?d.c:3000)*T.days*T.pp;$("sS").textContent=inr(sug);
+$("note").textContent=(T.known?"":"We don’t have local picks for "+T.dest+" yet, so these are general ideas. ")+"Interests: "+T.ints.map(function(k){return IN[k]}).join(", ")+"."+(T.bud<sug?" Your budget is below the typical comfortable cost of "+inr(sug)+".":"");
+var h="";
+T.plan.forEach(function(day,i){var dt=new Date(s);dt.setDate(s.getDate()+i);
+h+='<section class="day"><h3>Day '+(i+1)+' · '+dt.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+'</h3>'+day.map(function(x,j){return '<div class="stop"><b>'+SL[j]+'</b><div>'+esc(x.t)+'<small>'+IN[x.k]+'</small></div></div>'}).join("")+'</section>'});
+$("days").innerHTML=h;$("days").hidden=false;
+money();weather(d,s);mapDraw();
+}
+function money(){
+var sp={},tot=0;T.exp.forEach(function(x){sp[x.c]=(sp[x.c]||0)+x.a;tot+=x.a});
+$("alloc").innerHTML=ALLOC.map(function(a){var lim=T.bud*a[1],u=sp[a[0]]||0,pc=Math.min(100,u/lim*100);
+return '<div><div class="row" style="border:0;padding-bottom:0"><span>'+a[0]+' ('+a[1]*100+'%)</span><span>'+inr(u)+' / '+inr(lim)+'</span></div><div class="meter'+(u>lim?' over':'')+'"><i style="width:'+pc+'%"></i></div></div>'}).join("");
+$("xl").innerHTML=T.exp.map(function(x,i){return '<li><span>'+esc(x.c)+' · '+inr(x.a)+'</span><button type="button" aria-label="Remove expense" data-i="'+i+'">×</button></li>'}).join("");
+var left=T.bud-tot;$("xs").className="st "+(left>=0?"ok":"over");
+$("xs").textContent=left>=0?"Spent "+inr(tot)+". "+inr(left)+" left.":"Over budget by "+inr(-left)+".";
+}
+function weather(d,s){
+var m=s.getMonth();
+if(!d){$("wn").textContent="No climate data for "+T.dest+" yet. Check the forecast before you go.";$("wx").innerHTML="";return}
+var r=d.rain.indexOf(m)>-1;
+$("wn").textContent="Typical conditions in "+d.n+" in "+M[m]+". This is a climate guide, not a forecast.";
+$("wx").innerHTML='<div><small>Daytime high</small><b>'+d.hi[m]+'°C</b></div><div><small>Night low</small><b>'+d.lo[m]+'°C</b></div><div><small>Rain</small><b>'+(r?"Likely":"Unlikely")+'</b></div><div><small>Pack</small><b style="font-size:.95rem">'+(d.hi[m]<18?"Warm layers":r?"Rain jacket":d.hi[m]>35?"Light cottons":"Light clothes")+'</b></div>';
+}
+function mapDraw(){
+var pts=[];T.plan.forEach(function(day,i){day.forEach(function(x,j){pts.push({t:x.t,d:i+1})})});
+var n=Math.min(pts.length,12),w=320,hh=n*46+20,path="",g="";
+for(var i=0;i<n;i++){var x=i%2?230:90,y=26+i*46;path+=(i?"L":"M")+x+" "+y+" ";
+var t=pts[i].t;if(t.length>26)t=t.slice(0,25)+"…";
+g+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#ffb547" stroke="#1c1840" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font-size:9px;fill:#1c1840">'+pts[i].d+'</text><text x="'+(x<160?x+14:x-14)+'" y="'+(y+4)+'" text-anchor="'+(x<160?"start":"end")+'">'+esc(t)+'</text>'}
+$("map").innerHTML='<div style="overflow-x:auto"><svg viewBox="0 0 '+w+' '+hh+'" width="100%" role="img" aria-label="Route through stops, numbered by day"><path d="'+path+'" fill="none" stroke="#4b3fd1" stroke-width="2.5" stroke-dasharray="5 5"/>'+g+'</svg></div>'+(pts.length>12?'<p class="muted">Showing the first 12 stops. Numbers are trip days.</p>':'<p class="muted">Numbers are trip days. This shows visiting order, not real distances.</p>');
+}
+$("f").addEventListener("submit",build);
+$("xb").onclick=function(){if(!T){msg("Generate a trip first.");return}var a=+$("xa").value;if(!(a>0)){$("xa").focus();return}T.exp.push({c:$("xc").value,a:a});$("xa").value="";money()};
+$("xl").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i!==null){T.exp.splice(+i,1);money()}});
+$("sv").onclick=function(){if(!T){msg("Generate a trip first.");return}try{localStorage.setItem("trip2",JSON.stringify(T));msg("Saved on this device.")}catch(e){msg("Saving isn’t available in this browser.")}};
+$("pr").onclick=function(){if(!T){msg("Generate a trip first.");return}window.print()};
+$("sh").onclick=function(){if(!T){msg("Generate a trip first.");return}
+var tx=T.dest+" · "+T.days+" days · budget "+inr(T.bud)+"\n"+T.plan.map(function(d,i){return "Day "+(i+1)+": "+d.map(function(x){return x.t}).join(" → ")}).join("\n");
+try{navigator.clipboard.writeText(tx).then(function(){msg("Summary copied.")},function(){msg("Copy isn’t available here.")})}catch(e){msg("Copy isn’t available here.")}};
+try{var sv=JSON.parse(localStorage.getItem("trip2")||"null");if(sv&&sv.plan){T=sv;$("dest").value=sv.dest;$("s").value=sv.s;$("e").value=sv.e;$("b").value=sv.bud;$("p").value=sv.pp;render();msg("Loaded your saved trip.")}}catch(e){}
+</script>
+</body>
+</html>
